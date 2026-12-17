@@ -1,0 +1,19 @@
+name: simulate
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Build and run the self-checking test
+        run: |
+          mkdir -p build
+          iverilog -o build/test.vvp rtl/alu8.v tb/tb_alu8.v
+          vvp build/test.vvp | tee result.txt
+          grep -q "^PASS" result.txt
