@@ -10,7 +10,7 @@ module alu8(
         carry = 1'b0;
         case (op)
             3'b000: {carry, y} = a + b;
-            3'b001: {carry, y} = a + b;
+            3'b001: {carry, y} = a - b;
             3'b010: y = a & b;
             3'b011: y = a | b;
             3'b100: y = a ^ b;
