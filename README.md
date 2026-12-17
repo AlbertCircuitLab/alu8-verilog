@@ -1,5 +1,9 @@
 # 8-bit ALU
 
+
+[![simulate](https://github.com/AlbertCircuitLab/alu8-verilog/actions/workflows/sim.yml/badge.svg)](https://github.com/AlbertCircuitLab/alu8-verilog/actions/workflows/sim.yml)
+
+
 An 8-bit ALU written in Verilog and verified by simulation with Icarus Verilog. It takes two 8-bit operands `a` and `b` and a 3-bit operation code `op`, and produces an 8-bit result `y` plus two flags:
 
 - `zero` is 1 when the result `y` is 0.
